@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Flamescapes: Simulating the Wildlandfire Urban Interface">
+  <meta name="description"
+    content="We present a physically based simulation framework for wildland-urban interface fires that couples material-aware urban scenes with interactive combustion simulation.">
+  <meta name="keywords"
+    content="Combustion, Fire, Fluid Dynamics, Level of Detail, Numerical Simulation, Physics-based Modeling, Wildfires">
+  <meta name="author" content="Helge Wrede, Anton R. Wagner, Wojtek Pałubicki, Dominik L. Michels, Sören Pirk">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VCAI-Lab, Kiel University">
+  <meta property="og:title" content="Flamescapes: Simulating the Wildlandfire Urban Interface">
+  <meta property="og:description"
+    content="We present a physically based simulation framework for wildland-urban interface fires that couples material-aware urban scenes with interactive combustion simulation.">
+  <meta property="og:url" content="https://helgewrede.github.io/flamescapes/">
+  <meta property="og:image" content="https://helgewrede.github.io/flamescapes/data/Flamescapes-teaser.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1016">
+  <meta property="og:image:alt"
+    content="An urban wildfire burning through vegetation and buildings, simulated with Flamescapes">
+  <meta property="article:author" content="Helge Wrede">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="wildfire simulation">
+  <meta property="article:tag" content="combustion simulation">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flamescapes: Simulating the Wildlandfire Urban Interface">
+  <meta name="twitter:description"
+    content="We present a physically based simulation framework for wildland-urban interface fires that couples material-aware urban scenes with interactive combustion simulation.">
+  <meta name="twitter:image" content="https://helgewrede.github.io/flamescapes/data/Flamescapes-teaser.jpg">
+  <meta name="twitter:image:alt"
+    content="An urban wildfire burning through vegetation and buildings, simulated with Flamescapes">
+
+  <!-- Academic/Research Specific (publication details to be added once available) -->
+  <meta name="citation_title" content="Flamescapes: Simulating the Wildlandfire Urban Interface">
+  <meta name="citation_author" content="Wrede, Helge">
+  <meta name="citation_author" content="Wagner, Anton R.">
+  <meta name="citation_author" content="Pałubicki, Wojtek">
+  <meta name="citation_author" content="Michels, Dominik L.">
+  <meta name="citation_author" content="Pirk, Sören">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <title>Flamescapes: Simulating the Wildlandfire Urban Interface</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  </noscript>
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript (all self-hosted, no CDN required) -->
+  <script defer src="static/js/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Flamescapes: Simulating the Wildlandfire Urban Interface",
+    "description": "We present a physically based simulation framework for wildland-urban interface fires that couples material-aware urban scenes with interactive combustion simulation.",
+    "author": [
+      { "@type": "Person", "name": "Helge Wrede", "affiliation": { "@type": "Organization", "name": "Kiel University, Germany" } },
+      { "@type": "Person", "name": "Anton R. Wagner", "affiliation": { "@type": "Organization", "name": "Kiel University, Germany" } },
+      { "@type": "Person", "name": "Wojtek Pałubicki", "affiliation": { "@type": "Organization", "name": "Adam Mickiewicz University, Poland" } },
+      { "@type": "Person", "name": "Dominik L. Michels", "affiliation": { "@type": "Organization", "name": "KAUST, KSA" } },
+      { "@type": "Person", "name": "Sören Pirk", "affiliation": { "@type": "Organization", "name": "Kiel University, Germany" } }
+    ],
+    "url": "https://helgewrede.github.io/flamescapes/",
+    "image": "https://helgewrede.github.io/flamescapes/data/Flamescapes-teaser.jpg",
+    "keywords": ["Combustion", "Fire", "Fluid Dynamics", "Level of Detail", "Numerical Simulation", "Physics-based Modeling", "Wildfires"],
+    "abstract": "We present a physically based simulation framework for wildland–urban interface (WUI) fires that couples material-aware urban scenes with interactive combustion simulation. Motivated by the dominant WUI exposure pathways of direct flame contact, thermal radiation, and ember transport, our framework combines heterogeneous solid combustion, radiative heat transfer, ember transport, and explicit flame-front propagation. Urban scenes are generated from OpenStreetMap footprints using a procedural pipeline that represents buildings as combustible 3D structures composed of semantic atomic modules with material and fuel annotations. Building on a chemistry-based hybrid Eulerian–Lagrangian fire solver, we model material-dependent heating, conduction, pyrolysis, oxidation, fuel depletion, and ember generation. A hierarchical fuel graph couples semantic scene structure to the solver's solid fuel grid, enabling subcomponent-level mesh degradation. We demonstrate structure-to-structure ignition, radiative preheating, material-dependent burning, ember-driven spot fires, and validate the method through ablations and comparisons to real-world combustion experiments.",
+    "isAccessibleForFree": true,
+    "mainEntity": { "@type": "WebPage", "@id": "https://helgewrede.github.io/flamescapes/" },
+    "about": [
+      { "@type": "Thing", "name": "Computing methodologies~Physical simulation" }
+    ]
+  }
+  </script>
+
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "VCAI-Lab, Kiel University",
+    "url": "https://www.vcai-lab.org",
+    "logo": "https://helgewrede.github.io/flamescapes/static/images/favicon.ico"
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">Flamescapes: Simulating the Wildlandfire Urban Interface</h1>
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <a href="https://www.vcai-lab.org/team-wrede" target="_blank">Helge Wrede</a><sup>1,*</sup>,</span>
+                <span class="author-block">
+                  <a href="https://www.vcai-lab.org/team-wagner" target="_blank">Anton R.
+                    Wagner</a><sup>1,*</sup>,</span>
+                <br>
+                <span class="author-block">
+                  <a href="https://www.researchgate.net/profile/Wojtek-Palubicki" target="_blank">Wojtek
+                    Pałubicki</a><sup>2</sup>,</span>
+                <span class="author-block">
+                  <a href="http://dmichels.de/" target="_blank">Dominik L. Michels</a><sup>3</sup>,</span>
+                <span class="author-block">
+                  <a href="http://www.pirk.io" target="_blank">Sören Pirk</a><sup>1</sup></span>
+              </div>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block"><sup>1</sup>CAU, Germany &nbsp;&nbsp; <sup>2</sup>AMU, Poland &nbsp;&nbsp;
+                  <sup>3</sup>KAUST, Saudi Arabia</span>
+              </div>
+
+              <div class="eql-cntrb">
+                <sup>*</sup>Both authors contributed equally to this research.
+              </div>
+
+              <div class="publication-venue">
+                Coming soon
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <span class="link-block">
+                    <span class="button is-normal is-rounded is-dark is-coming-soon"
+                      title="The paper is not available yet" aria-disabled="true">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Paper (coming soon)</span>
+                    </span>
+                  </span>
+
+                  <span class="link-block">
+                    <span class="button is-normal is-rounded is-dark is-coming-soon"
+                      title="The DOI is not available yet" aria-disabled="true">
+                      <span class="icon">
+                        <i class="fas fa-link"></i>
+                      </span>
+                      <span>DOI (coming soon)</span>
+                    </span>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="https://www.youtube.com/watch?v=74lIycF_N6I" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fab fa-youtube"></i>
+                      </span>
+                      <span>Video</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaser -->
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div class="publication-banner">
+            <img src="data/Flamescapes-teaser.jpg" width="1920" height="1016"
+              alt="An urban wildfire burning through vegetation and buildings, simulated with Flamescapes" />
+          </div>
+          <h2 class="subtitle has-text-centered">
+            An urban wildfire simulated with our framework: by leveraging a fuel-centric representation for modeling the
+            environment, our method allows us to simulate the combustion of vegetation and buildings, while considering
+            several fire propagation mechanisms.
+          </h2>
+        </div>
+      </div>
+    </section>
+    <!-- End teaser -->
+
+    <!-- Paper abstract -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                We present a physically based simulation framework for wildland&ndash;urban interface (WUI) fires that
+                couples material-aware urban scenes with interactive combustion simulation. Motivated by the dominant
+                WUI exposure pathways of direct flame contact, thermal radiation, and ember transport, our framework
+                combines heterogeneous solid combustion, radiative heat transfer, ember transport, and explicit
+                flame-front propagation. Urban scenes are generated from OpenStreetMap footprints using a procedural
+                pipeline that represents buildings as combustible 3D structures composed of semantic atomic modules with
+                material and fuel annotations. Building on a chemistry-based hybrid Eulerian&ndash;Lagrangian fire
+                solver, we model material-dependent heating, conduction, pyrolysis, oxidation, fuel depletion, and ember
+                generation. A hierarchical fuel graph couples semantic scene structure to the solver's solid fuel grid,
+                enabling subcomponent-level mesh degradation. We demonstrate structure-to-structure ignition, radiative
+                preheating, material-dependent burning, ember-driven spot fires, and validate the method through
+                ablations and comparisons to real-world combustion experiments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End paper abstract -->
+
+    <!-- Youtube video -->
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-3 has-text-centered">Video</h2>
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <div class="publication-video">
+                <iframe src="https://www.youtube.com/embed/74lIycF_N6I" title="Flamescapes video" frameborder="0"
+                  allow="picture-in-picture; encrypted-media; fullscreen" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End youtube video -->
+
+    <!-- Procedural generation -->
+    <section class="hero is-small is-light">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">Procedural Generation</h2>
+          <img class="figure-image" src="static/images/overview-modeling.png"
+            alt="Overview of our modeling pipeline from OpenStreetMap data to a solid fuel grid" loading="lazy" />
+          <h2 class="subtitle has-text-centered">
+            Overview of the modeling pipeline: at initialization (solid arrows) we use OSM building polygons and street
+            center lines as input (a). We then compute an SDF (b) for placing street and vegetation assets into the
+            scene (d) and procedurally generate 3D models of buildings with WFC and SSA algorithms (c). The scene is
+            then hierarchically organized into a fuel graph (e), meshed (f) and then voxelized to obtain a solid fuel
+            grid (h) for our combustion solver. To enable the element-wise combustion of buildings and vegetation during
+            simulation (dashed arrows) we update the durability (g, 1) and the fuel graph (2) to identify combusted mesh
+            elements (3).
+          </h2>
+        </div>
+      </div>
+    </section>
+    <!-- End procedural generation -->
+
+    <!-- Combustion dynamics -->
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">Combustion Dynamics</h2>
+          <img class="figure-image" src="static/images/overview-fluids.png"
+            alt="Overview of our coupled solid-gas combustion solver" loading="lazy" />
+          <h2 class="subtitle has-text-centered">
+            Overview of our solid-gas combustion solver. Solid fuels (b) are represented on a volumetric solid fuel grid
+            (a) and evolve through pyrolysis and solid combustion, producing embers and gaseous fuels (c). Gases are
+            represented as a gas fuel grid used for gaseous combustion and flame-front propagation. Thermal evolution
+            (d) couples solids and gases via advection, conduction, convection, and radiation, while chemical evolution
+            (e) is handled through advection and diffusion. Particle-based embers (b) provide a discrete transport
+            mechanism across the domain, and the resulting fields are passed to the volumetric fluid renderer (f) for
+            each update step.
+          </h2>
+        </div>
+      </div>
+    </section>
+    <!-- End combustion dynamics -->
+
+    <!-- Results carousel -->
+    <section class="hero is-small is-light">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-3 has-text-centered">Results</h2>
+          <div id="results-carousel" class="carousel results-carousel">
+            <div class="item">
+              <img src="static/images/urban_scenes.jpg" alt="Procedurally modeled urban scenes based on OSM data"
+                loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                We procedurally model urban scenes from OSM data and based on a combustion-ready representation. With
+                our framework we can generate urban scenes that resemble real geographic locations. Here we show
+                top-down views (a, b) of urban scenes, and close-up renderings of houses (c, d).
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/fuel_graph.jpg" alt="Hierarchical organization of fuel in a fuel graph"
+                loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Organization of fuel: to efficiently represent complex urban environments for combustion dynamics, we
+                use a hierarchical data structure for buildings that we refer to as fuel graph (f). At the lowest level,
+                we use atomic modules (a, b), which represent the smallest resolvable units of combustible material and
+                encode physical and thermochemical properties. The atomic modules are aggregated into higher-level wall
+                panels and studs (c, d), corresponding to semantically meaningful architectural components. At the next
+                highest level, these components are combined to form a complete wall (e) and at the highest level entire
+                houses. A fuel graph enables physically meaningful aggregation of thermal properties and enables
+                fire-related queries &mdash; such as heat transfer, ignition, and mass loss &mdash; to be evaluated at
+                multiple semantic and spatial resolutions.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/fuel_graph_vis.jpg"
+                alt="Fire propagation visualized at different levels of the hierarchical fuel graph" loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Visualization of fire propagation at different levels of the hierarchical fuel graph. At the coarsest
+                building-level, it is only possible to remove large structural components, such as walls (a-c). The
+                second row (d-f) visualizes the intermediate level consisting of wall panels and studs, revealing more
+                detailed structural degradation. The third row (g-i) shows the finest geometric level, where individual
+                atomic modules such as panels, doors, windows, and roof elements burn and disappear independently. The
+                fourth row (j-l) shows a temperature slice through the building over the same sequence, illustrating how
+                heat develops inside the structure and drives fuel depletion across the hierarchy.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/top_down.jpg" alt="Temporal progression of an urban wildfire" loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Temporal progression of an urban wildfire. The fire starts as a small cluster of burning houses (a-c)
+                and subsequently develops to a larger fire (d, e) until it spreads across multiple blocks of houses
+                (f-h).
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/palo_alto.jpg" alt="Effect of wind and biomass on urban wildfire progression"
+                loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Effect of wind and biomass on urban wildfire progression. Under high wind an urban wildfire reaches a
+                cluster of trees (a) and produces a large number of embers that are transported into the urban scene (b)
+                and cause the wildfire to progress (c). Increased amounts of biomass results in a more vigorous fire (d)
+                with stronger flames and increased heat release (e), which consequently leads to an intense urban
+                wildfire (f).
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/fire_progression.jpg"
+                alt="Top-down temperature, wood and leaf visualization of two wildfire scenes" loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                The same two scenes are shown as temperature (inferno color map), wood (brown color) and leaves (green
+                color) from a top-down view. The higher wind scene develops a tongue-like fireline shape, whereas the
+                low-wind but high-biomass scene has a more diffuse development and higher temperatures.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/embers.jpg"
+                alt="Urban wildfire simulations with and without ember transport under wind-heavy conditions"
+                loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Temporal progression of urban wildfire simulations with (a-d) and without (e-h) ember transport under
+                wind-heavy conditions. When embers are enabled, wind advects hot particles ahead of the flame front,
+                leading to ignitions that can even overcome fuel breaks, such as streets (c, d). In the absence of
+                embers, fire propagation remains more localized (g, h), highlighting the combined role of wind and ember
+                transport in driving long-range ignition in urban wildfire scenarios. The top-down temperature maps for
+                scenarios with (i-l) and without (m-p) embers provide a more detailed view of the fire propagation.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/ablation.jpg" alt="Ablation of WUI fire-spread pathways" loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Ablation of WUI fire-spread pathways for a vegetation-to-structure ignition: each row shows a temporal
+                sequence with a different combination of direct flame contact, radiative heat transfer, and ember
+                transport enabled or disabled. With direct flame contact alone, fire spreads only when the flame reaches
+                the building surface (a). Adding radiation increases heating of the facade and roof, leading to faster
+                and more sustained structural ignition (b). Without direct flame contact and radiation, the fire remains
+                localized to the vegetation and does not ignite the structure (c). Radiation alone can ignite the
+                building across a gap between vegetation and structure (d), while embers introduce non-local spot
+                ignitions on the roof (e). When all mechanisms are enabled, the combined effects produce the strongest
+                and most persistent structure fire (f).
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/in_the_woods.jpg"
+                alt="Effect of vegetation clearance on building ignition in two wildfire scenarios" loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Comparison of two wildfire scenarios illustrating the effect of vegetation clearance on building
+                ignition. In the dense vegetation case (a-c), the availability of continuous fuel enables fire to
+                propagate to the structure, resulting in building ignition. In contrast, no vegetation around the
+                structure (d-f) interrupts fuel continuity and prevents ignition. This demonstrates the protective
+                effect of empty space around houses in WUI scenarios.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/debug_views.jpg"
+                alt="Visualizations of radiation, flame front particles and embers for a burning tree"
+                loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Visualizations of a burning tree (a), our ray-based radiation (b) as well as of particles for flame
+                front propagation (c) and embers (d). Notably radiation is capable of transporting heat downwards and
+                laterally but falls off quickly and is blocked by occluders, while the flame reaches primarily upwards.
+                Flame front particles allow us to maintain a coherent flame shape which remains attached to the burning
+                tree, even at low grid resolutions. Ember particles are more scattered and transport energy across
+                larger distances and behind occluders.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/eval_tree.jpg" alt="Temporal progression of a simulated dry fir tree fire"
+                loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Temporal progression of a simulated dry fir tree inspired by the NIST experiments. The sequence
+                illustrates the combustion of a fir tree from ignition (a), flame growth (b, c), and peak heat release
+                behavior (d) to the full combustion (e, f). Our simulation reproduces the characteristic fire growth
+                dynamics and heat release trends of dry vegetation under controlled ignition conditions.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/gollner_house.jpg"
+                alt="Wind-driven structure-to-structure fire-spread validation" loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Wind-driven structure-to-structure fire-spread validation: we simulate a wood source structure with a
+                downwind target structure and heat-flux sensors placed on the target facade. We then measure the
+                radiative heat flux at multiple target sensors over time. The simulated fire plume is driven toward the
+                target building, producing sustained radiative exposure and localized envelope heating without immediate
+                full target ignition.
+              </h2>
+            </div>
+            <div class="item">
+              <img src="static/images/nist_pool.jpg"
+                alt="Radiative heat-flux validation using the NISTIR 6546 pool fire benchmark" loading="lazy" />
+              <h2 class="subtitle has-text-centered">
+                Radiative heat-flux validation using NISTIR 6546 Sample Problem 1. We simulated a 12 m pool fire with
+                target probes placed at the NIST acceptable-separation distances (6 m, 10 m, 50 m, 55 m) for combustible
+                structures and people. For combustible structures, the flux exceeds the NIST threshold of 31.5 kW/m² at
+                6 m but remains below it at 10 m. For people, the flux exceeds the exposure threshold of 1.4 kW/m² at
+                50 m but remains below it at 55 m. These results reproduce the expected separation-distance behavior of
+                the NIST benchmark.
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End results carousel -->
+
+    <!--BibTex citation -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title">BibTeX</h2>
+        </div>
+        <pre id="bibtex-code"><code>Coming soon.</code></pre>
+      </div>
+    </section>
+    <!--End BibTex citation -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                target="_blank">Academic Project Page Template</a> which was adopted from the <a
+                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the
+              footer. <br> This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
